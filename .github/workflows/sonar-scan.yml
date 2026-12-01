@@ -12,6 +12,26 @@ jobs:
             - name: Code Checkout
               uses: actions/checkout@v7
 
+            - name: Make GPG available to SonarQube
+              shell: powershell
+              run: |
+                $gpg = Get-Command gpg.exe -ErrorAction SilentlyContinue
+                if ($gpg) {
+                  $gpgPath = $gpg.Source
+                } else {
+                  $gpgPath = 'C:\Program Files\Git\usr\bin\gpg.exe'
+                }
+
+                if (-not (Test-Path -LiteralPath $gpgPath)) {
+                throw 'gpg.exe not found. Install Gpg4win and add its bin folder to PATH.'
+                }
+
+                & $gpgPath --version
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+                Split-Path -Parent $gpgPath |
+                Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
             - name: SonarQube Scan
               uses: SonarSource/sonarqube-scan-action@v8.2.0
               env:
