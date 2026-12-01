@@ -14,3 +14,7 @@ jobs:
   # Secret Scanning
     secret-scanning:
         uses: ./.github/workflows/secrect-scanning.yml
+
+  # Dependency Scan
+    dependency-scan:
+        uses: ./.github/workflows/dependency-scan.yml
