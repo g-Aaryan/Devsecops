@@ -13,4 +13,4 @@ jobs:
 
   # Secret Scanning
     secret-scanning:
-        uses: ./.github/workflows/secret-scanning.yml
+        uses: ./.github/workflows/secrect-scanning.yml
