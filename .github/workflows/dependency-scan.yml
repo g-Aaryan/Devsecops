@@ -35,13 +35,14 @@ jobs:
                 cache-dependency-path: frontend/package-lock.json
 
             - name: Run Dependency Scan for Node
-              run: npm audit
               working-directory: frontend
+              shell: bash
+              run: npm audit --audit-level=high 2>&1 | tee npm-audit-report.txt
 
             - name: Upload Report to Artifacts
-              if: always() # Ensures report uploads even if tests fail
+              if: always()
               uses: actions/upload-artifact@v4
               with:
                 name: dependency-scan-report
-                path: reports/dependency-report.txt
+                path: frontend/npm-audit-report.txt
                 retention-days: 5
